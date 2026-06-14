@@ -23,6 +23,7 @@ Recently redesigned with a bold, high-contrast **Neo-Brutalism** aesthetic, the 
 
 ## ✨ Features
 
+- **Dedicated Landing Page**: A bold Neo-Brutalist landing page featuring an interactive HTML5 `<canvas>` background with a magnetic repulsion dot-matrix grid and `framer-motion` spring animations.
 - **Interactive State Graph**: A dynamic SVG canvas that visualizes states and transitions. Features drag-to-pan interactions and real-time state highlighting during execution.
 - **Infinite Tape Visualization**: A continuous mechanical ribbon that clearly displays the read/write head, symbol modifications, and head movement dynamically.
 - **Transition Rule Editor**: A clean, tabular interface to easily map `δ(q, σ) → (q', σ', D)`.
@@ -38,6 +39,8 @@ Recently redesigned with a bold, high-contrast **Neo-Brutalism** aesthetic, the 
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Build Tool**: [Vite](https://vitejs.dev/)
 - **State Management**: [Zustand](https://github.com/pmndrs/zustand)
+- **Routing**: [React Router](https://reactrouter.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
 - **Styling**: Vanilla CSS (Custom Neo-Brutalist Design System)
 - **Icons**: [Lucide React](https://lucide.dev/)
 

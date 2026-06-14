@@ -27,7 +27,7 @@ Where:
 
 ## 2. System Architecture
 
-The sandbox uses a unidirectional data flow architecture powered by **React (TypeScript)** for UI components and **Zustand** for centralized state management.
+The sandbox uses a unidirectional data flow architecture powered by **React (TypeScript)** for UI components, **Zustand** for centralized state management, and **React Router** for multi-page navigation between the Landing Page and Simulator.
 
 ```mermaid
 graph TD
@@ -36,11 +36,22 @@ graph TD
     classDef engineClass fill:#0a1525,stroke:#3ddc84,stroke-width:2px,color:#fff;
 
     subgraph UserInterface ["React Presentation Layer"]
+        Router["React Router (/, /visualize)"]:::viewClass
+        Landing["Landing Page (Repulsion Grid)"]:::viewClass
+        Sandbox["Sandbox Environment"]:::viewClass
         Console["MachineConsole Panel"]:::viewClass
         Tape["MovingTapeRibbonCanvas"]:::viewClass
         Graph["StateGraphVisualizer (SVG)"]:::viewClass
         Log["ExecutionLog Table"]:::viewClass
         Telemetry["MachineTelemetryHUD"]:::viewClass
+        
+        Router --> Landing
+        Router --> Sandbox
+        Sandbox --> Console
+        Sandbox --> Tape
+        Sandbox --> Graph
+        Sandbox --> Log
+        Sandbox --> Telemetry
     end
 
     subgraph StateManagement ["Zustand State Store"]
