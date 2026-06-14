@@ -1,56 +1,85 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Cpu, Activity, PlayCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-const Landing: React.FC = () => {
-  const navigate = useNavigate();
-  const [mousePosition, setMousePosition] = useState({ x: -1000, y: -1000 });
+const RepellingGrid: React.FC = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const mouseRef = useRef({ x: -1000, y: -1000 });
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
+      mouseRef.current = { x: e.clientX, y: e.clientY };
     };
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let animationFrameId: number;
+    let time = 0;
+
+    const render = () => {
+      time += 0.5;
+      const { innerWidth: width, innerHeight: height } = window;
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = '#000';
+
+      const spacing = 40;
+      const radius = 150;
+
+      const offsetX = time % spacing;
+      const offsetY = time % spacing;
+
+      for (let x = -spacing; x < width + spacing; x += spacing) {
+        for (let y = -spacing; y < height + spacing; y += spacing) {
+          let dotX = x + offsetX;
+          let dotY = y + offsetY;
+
+          const dx = dotX - mouseRef.current.x;
+          const dy = dotY - mouseRef.current.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < radius) {
+            const force = Math.pow((radius - dist) / radius, 1.5);
+            dotX += (dx / dist) * force * 30;
+            dotY += (dy / dist) * force * 30;
+          }
+
+          ctx.beginPath();
+          ctx.arc(dotX, dotY, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      animationFrameId = requestAnimationFrame(render);
+    };
+
+    render();
+
+    return () => cancelAnimationFrame(animationFrameId);
+  }, []);
+
+  return <canvas ref={canvasRef} style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0, pointerEvents: 'none', opacity: 0.15 }} />;
+};
+
+const Landing: React.FC = () => {
+  const navigate = useNavigate();
+
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-secondary)', display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
       
-      {/* Interactive Mouse Glow */}
-      <motion.div 
-        animate={{ 
-          x: mousePosition.x - 400, 
-          y: mousePosition.y - 400 
-        }}
-        transition={{ type: "tween", ease: "easeOut", duration: 0.15 }}
-        style={{
-          position: 'fixed',
-          top: 0, left: 0,
-          width: '800px',
-          height: '800px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(167, 139, 250, 0.15) 0%, transparent 60%)',
-          pointerEvents: 'none',
-          zIndex: 1
-        }}
-      />
-      
-      {/* Animated Background Grid Pattern */}
-      <motion.div 
-        animate={{ backgroundPosition: ['0px 0px', '40px 40px'] }}
-        transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
-        style={{
-          position: 'absolute',
-          top: 0, left: 0, right: 0, bottom: 0,
-          zIndex: 0,
-          opacity: 0.08,
-          backgroundImage: 'radial-gradient(#000 2px, transparent 2px)',
-          backgroundSize: '40px 40px',
-          pointerEvents: 'none'
-        }}
-      />
+      <RepellingGrid />
 
       {/* Navbar */}
       <nav style={{ 
