@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <!-- Hard drop shadow -->
+  <rect x="15" y="15" width="75" height="75" fill="#000" />
+  
+  <!-- Main square body -->
+  <rect x="5" y="5" width="75" height="75" fill="#00f0ff" stroke="#000" stroke-width="5" />
+  
+  <!-- Tape strip passing through -->
+  <rect x="5" y="38" width="75" height="28" fill="#fff" stroke="#000" stroke-width="5" />
+  
+  <!-- Tape cell dividers -->
+  <line x1="30" y1="38" x2="30" y2="66" stroke="#000" stroke-width="5" />
+  <line x1="55" y1="38" x2="55" y2="66" stroke="#000" stroke-width="5" />
+  
+  <!-- Tape head pointer (yellow triangle) -->
+  <polygon points="35,15 50,15 42.5,32" fill="#ffde59" stroke="#000" stroke-width="4" stroke-linejoin="round" />
+  
+  <!-- Active cell indicator dot -->
+  <circle cx="42.5" cy="52" r="4" fill="#ff3366" />
+</svg>

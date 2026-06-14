@@ -18,29 +18,15 @@ import StateGraphVisualizer from "./components/StateGraph/StateGraphVisualizer";
 import RuleEditor from "./components/RuleEditor/RuleEditor";
 import ExecutionLog from "./components/ExecutionLog/ExecutionLog";
 
-// Custom inline SVG logo representing a Turing machine (gear + scanning tape)
+// Custom Neo-Brutalist logo from public folder
 const TuringMachineLogo: React.FC = () => (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    style={{ color: "var(--accent-cyan)" }}
-  >
-    {/* Tape background line */}
-    <path d="M2 17h20" strokeDasharray="3 2" opacity="0.5" />
-    <path d="M5 14v5M9 14v5M13 14v5M17 14v5" opacity="0.3" />
-    {/* State node circle */}
-    <circle cx="12" cy="7" r="4" fill="var(--bg-secondary)" />
-    {/* Connection head stem */}
-    <path d="M12 11v3" />
-    {/* Center dot in circle */}
-    <circle cx="12" cy="7" r="1" fill="currentColor" />
-  </svg>
+  <img 
+    src="/logo.svg" 
+    alt="Turing Machine Logo" 
+    width="24" 
+    height="24" 
+    style={{ display: "block" }} 
+  />
 );
 
 // Top toolbar combining presets, input, and run controls

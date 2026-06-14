@@ -508,6 +508,7 @@ body {
     linear-gradient(#e5e5e5 1px, transparent 1px),
     linear-gradient(90deg, #e5e5e5 1px, transparent 1px);
   background-size: 30px 30px;
+  user-select: none;
 }
 
 .state-node-circle {
