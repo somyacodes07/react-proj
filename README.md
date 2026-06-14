@@ -43,11 +43,7 @@ Recently redesigned with a bold, high-contrast **Neo-Brutalism** aesthetic, the 
 
 ## 📸 Screenshots
 
-*(Replace the placeholder below with actual screenshots of your application)*
-
-![Visual Turing Machine UI](./public/screenshot-placeholder.png)
-
-> **Note to Developer:** Add a high-resolution screenshot of your app to the `/public` folder and link it here to showcase the beautiful neo-brutalist UI!
+![Visual Turing Machine UI](public/screen.png)
 
 ## 🚀 Setup Instructions
 
@@ -55,7 +51,7 @@ Another developer can easily get this project up and running locally with the fo
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/react_project.git
+   git clone https://github.com/ssgamingop/react_project.git
    cd react_project
    ```
 
