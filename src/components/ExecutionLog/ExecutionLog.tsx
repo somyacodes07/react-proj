@@ -51,7 +51,7 @@ const ExecutionLog: React.FC = () => {
       <div style={{ flex: 1, overflow: "hidden" }}>
         {executionHistory.length === 0 ? (
           <div className="empty-state" style={{ height: "100%" }}>
-            <div className="empty-state-icon">📄</div>
+            <div className="empty-state-icon"><img src="/logo.svg" alt="Turing Machine Logo" width="32" /></div>
             <div>No execution history yet</div>
             <div className="text-sm">Press Run or Step to start the machine</div>
           </div>

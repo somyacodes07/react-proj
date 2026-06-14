@@ -226,13 +226,10 @@ const StatusBar: React.FC = () => {
     currentState,
     tapeCells,
     tapeHeadPosition,
-    executionStep,
-    acceptStates,
-    rejectStates
+    executionStep
   } = useMachineStore();
 
-  const isAccept = acceptStates.includes(currentState);
-  const isReject = rejectStates.includes(currentState);
+
 
   const statusColors: Record<string, string> = {
     idle: "active-idle",

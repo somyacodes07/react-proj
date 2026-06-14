@@ -76,9 +76,7 @@ Another developer can easily get this project up and running locally with the fo
 
 Check out the live, deployed version of the application here:
 
-👉 **[Live URL]()** 
-
-*(Note: Replace the link above with your actual Vercel, Netlify, or GitHub Pages deployment link once hosted).*
+👉 **[Live URL](https://turingviz.netlify.app/)** 
 
 ---
 
