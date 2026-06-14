@@ -38,7 +38,7 @@
   --shadow-lg: 5px 5px 0px #000000;
   
   /* Slightly thinner but still bold border */
-  --border-width: 2px;
+  --border-width: 1px;
 
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
@@ -184,10 +184,10 @@ body {
   transform: rotate(90deg);
 }
 
-/* Right panel: State Graph (1fr) | Infinite Tape (160px) */
+/* Right panel: State Graph (60%) | Infinite Tape (40%) */
 .app-right-panel {
   display: grid;
-  grid-template-rows: 1fr 160px;
+  grid-template-rows: 60fr 40fr;
   overflow: hidden;
   background: var(--border-normal);
   gap: var(--border-width);
@@ -207,7 +207,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 12px;
+  padding: 12px 16px;
   border-bottom: var(--border-width) solid var(--border-normal);
   background: var(--bg-primary);
   flex-shrink: 0;
@@ -233,7 +233,7 @@ body {
 .panel-body {
   flex: 1;
   overflow: auto;
-  padding: 8px;
+  padding: 16px;
 }
 
 /* Clean, flat inputs and select dropdowns */
@@ -343,15 +343,15 @@ body {
 }
 
 .tape-cell {
-  width: 48px;
-  height: 48px;
+  width: 64px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
   border: var(--border-width) solid var(--border-normal);
   background: var(--bg-secondary);
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 900;
   color: var(--text-primary);
   cursor: pointer;
