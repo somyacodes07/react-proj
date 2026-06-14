@@ -5,7 +5,7 @@
 // and a clean bottom Status Bar.
 // =============================================================================
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import useMachineStore from "./store/machineStore";
 import { PRESET_NAMES } from "./presets";
 import {
@@ -183,15 +183,14 @@ const TopToolbar: React.FC = () => {
               top: 36,
               right: 0,
               background: "var(--bg-secondary)",
-              border: "1px solid var(--border-subtle)",
-              borderRadius: "var(--radius-md)",
+              border: "3px solid #000",
               padding: 12,
               display: "flex",
               flexDirection: "column",
               gap: 8,
               zIndex: 100,
               width: 240,
-              boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.5)"
+              boxShadow: "4px 4px 0px #000"
             }}>
               <div style={{ fontSize: 10, fontWeight: 600, textTransform: "uppercase", color: "var(--text-secondary)", borderBottom: "1px solid var(--border-subtle)", paddingBottom: 4 }}>
                 Advanced Config
@@ -272,32 +271,32 @@ const StatusBar: React.FC = () => {
         <div className="status-divider" />
         <div className="status-item">
           <span className="text-muted">STATE:</span>
-          <span style={{ color: isAccept ? "var(--accent-green)" : isReject ? "var(--accent-red)" : "var(--accent-purple)", fontWeight: 600 }}>
+          <span style={{ fontWeight: 900 }}>
             {currentState}
           </span>
         </div>
         <div className="status-divider" />
         <div className="status-item">
           <span className="text-muted">READING:</span>
-          <span style={{ color: "var(--accent-cyan)", fontWeight: 600 }}>{currentSymbol}</span>
+          <span style={{ fontWeight: 900 }}>{currentSymbol}</span>
         </div>
         <div className="status-divider" />
         <div className="status-item">
           <span className="text-muted">STEPS:</span>
-          <span style={{ color: "var(--accent-green)", fontWeight: 600 }}>{executionStep}</span>
+          <span style={{ fontWeight: 900 }}>{executionStep}</span>
         </div>
       </div>
       <div className="status-bar-right">
         <div className="status-item">
           <span className="text-muted">HEAD:</span>
-          <span style={{ color: "var(--accent-amber)", fontWeight: 600 }}>
+          <span style={{ fontWeight: 900 }}>
             {tapeHeadPosition >= 0 ? "+" : ""}{tapeHeadPosition}
           </span>
         </div>
         <div className="status-divider" />
         <div className="status-item">
           <span className="text-muted">ALLOCATED:</span>
-          <span style={{ color: "var(--accent-purple)", fontWeight: 600 }}>{allocatedCells} cells</span>
+          <span style={{ fontWeight: 900 }}>{allocatedCells} cells</span>
         </div>
       </div>
     </div>
@@ -307,6 +306,28 @@ const StatusBar: React.FC = () => {
 // The App component - renders the workspace grid
 const App: React.FC = () => {
   const { loadPreset, selectedPresetName } = useMachineStore();
+
+  const [leftWidth, setLeftWidth] = useState(360);
+  const [isResizing, setIsResizing] = useState(false);
+
+  const startResizing = useCallback(() => setIsResizing(true), []);
+  const stopResizing = useCallback(() => setIsResizing(false), []);
+  const resize = useCallback((e: MouseEvent) => {
+    if (isResizing) {
+      // Keep within bounds
+      const newWidth = Math.min(Math.max(e.clientX, 250), window.innerWidth - 250);
+      setLeftWidth(newWidth);
+    }
+  }, [isResizing]);
+
+  useEffect(() => {
+    window.addEventListener("mousemove", resize);
+    window.addEventListener("mouseup", stopResizing);
+    return () => {
+      window.removeEventListener("mousemove", resize);
+      window.removeEventListener("mouseup", stopResizing);
+    };
+  }, [resize, stopResizing]);
 
   // Load Binary Increment on first launch if nothing was persisted
   useEffect(() => {
@@ -324,9 +345,9 @@ const App: React.FC = () => {
       <main className="app-main-grid">
 
         {/* ─── Left Column: Rule Editor + Execution Log ──────────────── */}
-        <section className="app-left-panel">
+        <section className="app-left-panel" style={{ width: leftWidth }}>
           {/* Rule Editor (Transition Table) */}
-          <div className="panel" style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+          <div className="panel" style={{ borderBottom: "var(--border-width) solid var(--border-normal)" }}>
             <div className="panel-header">
               <div className="panel-title">
                 <div className="panel-title-dot" style={{ background: "var(--accent-purple)" }} />
@@ -349,10 +370,12 @@ const App: React.FC = () => {
           </div>
         </section>
 
+        <div className="resizer" onMouseDown={startResizing} />
+
         {/* ─── Right Column: State Graph + Infinite Tape ────────────── */}
         <section className="app-right-panel">
           {/* State Graph Visualizer */}
-          <div className="panel" style={{ borderBottom: "1px solid var(--border-subtle)" }}>
+          <div className="panel" style={{ borderBottom: "var(--border-width) solid var(--border-normal)" }}>
             <div className="panel-header">
               <div className="panel-title">
                 <div className="panel-title-dot" style={{ background: "var(--accent-cyan)" }} />

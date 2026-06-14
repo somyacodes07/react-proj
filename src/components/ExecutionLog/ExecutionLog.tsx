@@ -32,18 +32,17 @@ const ExecutionLog: React.FC = () => {
       {/* Log header with step count and clear button */}
       <div style={{
         display: "flex", alignItems: "center", justifyContent: "space-between",
-        padding: "6px 16px", borderBottom: "1px solid var(--border-subtle)", flexShrink: 0
+        padding: "6px 12px", borderBottom: "var(--border-width) solid var(--border-normal)", flexShrink: 0
       }}>
-        <span style={{ fontSize: 11, color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>
+        <span style={{ fontSize: 11, fontWeight: 800, color: "var(--text-primary)", fontFamily: "var(--font-mono)" }}>
           {executionHistory.length} step{executionHistory.length !== 1 ? "s" : ""} logged
         </span>
         {executionHistory.length > 0 && (
           <button
-            className="btn btn-ghost"
-            style={{ padding: "3px 8px", fontSize: 11 }}
+            className="btn btn-danger"
             onClick={resetMachine}
           >
-            <Trash2 size={10} /> Clear Log
+            <Trash2 size={12} /> Clear Log
           </button>
         )}
       </div>
@@ -75,14 +74,14 @@ const ExecutionLog: React.FC = () => {
               <tbody>
                 {executionHistory.map((step) => (
                   <tr key={step.stepNumber} id={`log-step-${step.stepNumber}`}>
-                    <td style={{ color: "var(--text-muted)" }}>#{step.stepNumber}</td>
-                    <td style={{ color: "var(--accent-purple)", fontWeight: 500 }}>
+                    <td style={{ fontWeight: 800 }}>#{step.stepNumber}</td>
+                    <td style={{ fontWeight: 900 }}>
                       {step.state}
                     </td>
-                    <td style={{ color: "var(--accent-cyan)" }}>{step.symbolRead}</td>
-                    <td style={{ color: "var(--accent-green)" }}>{step.symbolWritten}</td>
+                    <td style={{ fontWeight: 800 }}>{step.symbolRead}</td>
+                    <td style={{ fontWeight: 800 }}>{step.symbolWritten}</td>
                     <td>{directionDisplay[step.direction] ?? step.direction}</td>
-                    <td style={{ color: "var(--accent-amber)" }}>{step.headPosition}</td>
+                    <td style={{ fontWeight: 800 }}>{step.headPosition}</td>
                   </tr>
                 ))}
               </tbody>

@@ -117,7 +117,7 @@ const RuleEditor: React.FC = () => {
                       value={rule.readSymbol}
                       onChange={(e) => handleRuleFieldChange(rule.id, "readSymbol", e.target.value.slice(-1))}
                       placeholder="0"
-                      style={{ maxWidth: 50, color: "var(--accent-cyan)" }}
+                      style={{ maxWidth: 50 }}
                       maxLength={1}
                     />
                   </td>
@@ -127,7 +127,7 @@ const RuleEditor: React.FC = () => {
                       value={rule.writeSymbol}
                       onChange={(e) => handleRuleFieldChange(rule.id, "writeSymbol", e.target.value.slice(-1))}
                       placeholder="1"
-                      style={{ maxWidth: 50, color: "var(--accent-green)" }}
+                      style={{ maxWidth: 50 }}
                       maxLength={1}
                     />
                   </td>
@@ -176,8 +176,8 @@ const RuleEditor: React.FC = () => {
 
             {/* New rule input row */}
             <tr style={{ background: "var(--bg-highlight)" }}>
-              <td>
-                <Plus size={12} style={{ color: "var(--accent-green)" }} />
+              <td style={{ textAlign: "center" }}>
+                <Plus size={12} />
               </td>
               <td>
                 <input
@@ -196,7 +196,7 @@ const RuleEditor: React.FC = () => {
                   value={newRuleDraft.readSymbol}
                   onChange={(e) => handleNewRuleChange("readSymbol", e.target.value.slice(-1))}
                   placeholder="0"
-                  style={{ maxWidth: 50, color: "var(--accent-cyan)", background: "var(--bg-input)" }}
+                  style={{ maxWidth: 50, background: "var(--bg-input)" }}
                   maxLength={1}
                 />
               </td>
@@ -207,7 +207,7 @@ const RuleEditor: React.FC = () => {
                   value={newRuleDraft.writeSymbol}
                   onChange={(e) => handleNewRuleChange("writeSymbol", e.target.value.slice(-1))}
                   placeholder="1"
-                  style={{ maxWidth: 50, color: "var(--accent-green)", background: "var(--bg-input)" }}
+                  style={{ maxWidth: 50, background: "var(--bg-input)" }}
                   maxLength={1}
                 />
               </td>
